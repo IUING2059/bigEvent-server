@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.ArticleMapper">
+<!--    更新文章-->
+    <update id="updateArticle">
+        update article set title=#{title},content=#{content},cover_img=#{coverImg},state=#{state},category_id=#{categoryId}
+        where id=#{id}
+    </update>
+<!--    删除文章-->
+    <delete id="deleteById">
+        delete from article where id=#{id}
+    </delete>
+
+    <select id="list" resultType="com.itheima.pojo.Article">
+        select * from article
+        <where>
+            <if test="categoryId!=null">
+                category_id=#{categoryId}
+            </if>
+            <if test="state!=null">
+                and state=#{state}
+            </if>
+            and create_user=#{id}
+        </where>
+    </select>
+</mapper>
